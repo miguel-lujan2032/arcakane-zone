@@ -170,3 +170,32 @@ jobs:
       - name: Retirar el stack de pruebas
         if: always()
         run: docker compose down --volumes
+
+  desplegar-frontend:
+    name: Desplegar arcakane-web en Render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verificar-ghcr
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Solicitar el despliegue de la imagen verificada
+        shell: bash
+        env:
+          RENDER_FRONTEND_DEPLOY_HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}
+        run: |
+          if [[ -z "$RENDER_FRONTEND_DEPLOY_HOOK" ]]; then
+            echo "::error::Falta el secreto RENDER_FRONTEND_DEPLOY_HOOK."
+            exit 1
+          fi
+
+          repositorio="$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          imagen="ghcr.io/$repositorio-frontend:$GITHUB_SHA"
+          estado="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 30 --request POST \
+            --url-query "imgURL=$imagen" --url "$RENDER_FRONTEND_DEPLOY_HOOK")"
+
+          case "$estado" in
+            200|202) echo "Render aceptó el despliegue de $imagen (HTTP $estado)." ;;
+            *) echo "::error::Render rechazó el despliegue (HTTP $estado)."; exit 1 ;;
+          esac

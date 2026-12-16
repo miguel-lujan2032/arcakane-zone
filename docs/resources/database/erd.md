@@ -9,9 +9,8 @@ Las claves foráneas son `PROTECT` salvo las excepciones indicadas en el
 diccionario (`DetallePedido.pedido` es `CASCADE`; `Contacto.usuario` es
 `SET_NULL`; `UsuarioRol.usuario` es `CASCADE`).
 
-El diagrama editable histórico del proyecto está en
-[`resources/database/Diagrama entidad relación drawio.png`](<resources/database/Diagrama entidad relación drawio.png>).
-Este archivo `.md` es la fuente versionada y actualizada del esquema final.
+El diseño original se conserva en un [diagrama Mermaid](erd-original.md) y en el
+[archivo de Draw.io](<Diagrama entidad relación drawio.png>).
 
 ## Diagrama Mermaid
 

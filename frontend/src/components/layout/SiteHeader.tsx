@@ -15,7 +15,7 @@ const navigation = [
   { label: "Productos", to: routes.products, end: false },
   { label: "Catálogos", to: routes.catalog, end: false },
   { label: "Próximos", to: routes.upcoming, end: false },
-  { label: "Favoritos", to: routes.wishlist, end: false },
+  { label: "Mis favoritos", to: routes.wishlist, end: false },
   { label: "Ayuda", to: routes.help, end: false },
 ] as const;
 

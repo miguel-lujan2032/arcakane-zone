@@ -577,8 +577,9 @@ Comprobado en un entorno limpio con Docker Compose:
 - [API REST](docs/api/API.md)
 - [Auditoría inicial](docs/audit/INITIAL-AUDIT.md)
 - [Plan del Sprint 1](docs/sprints/SPRINT-1.md)
-- [Diagrama de clases](docs/Diagrama%20de%20clases.drawio.png)
-- [Diagrama entidad-relación](docs/Diagrama%20entidad%20relaci%C3%B3n%20drawio.png)
+- [Diagrama de clases en Mermaid](docs/resources/classes/diagrama-clases.md)
+- [Diagrama entidad-relación del esquema normalizado en Mermaid](docs/resources/database/erd.md)
+- [Diagrama entidad-relación del diseño original en Mermaid](docs/resources/database/erd-original.md)
 
 ## Convenciones y seguridad
 
